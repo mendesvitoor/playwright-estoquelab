@@ -23,6 +23,12 @@ export class ProdutoPage {
 
   readonly saveProductButton: Locator;
   readonly successToast: Locator;
+  readonly validationAlert: Locator;
+  readonly productNameValidation: Locator;
+  readonly productSkuValidation: Locator;
+  readonly productCategoryValidation: Locator;
+  readonly productPriceValidation: Locator;
+  readonly productStockValidation: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -60,6 +66,26 @@ export class ProdutoPage {
     this.successToast = page.getByText("Produto cadastrado com sucesso!", {
       exact: true,
     });
+    this.validationAlert = page.getByRole("alert");
+    this.productNameValidation = page.getByText(
+      "O nome deve ter pelo menos 3 caracteres.",
+      { exact: true },
+    );
+    this.productSkuValidation = page.getByText("Use o formato ABC-123.", {
+      exact: true,
+    });
+    this.productCategoryValidation = page.getByText(
+      "Selecione uma categoria.",
+      { exact: true },
+    );
+    this.productPriceValidation = page.getByText(
+      "Informe um preço maior que zero.",
+      { exact: true },
+    );
+    this.productStockValidation = page.getByText(
+      "Informe um estoque inteiro, zero ou maior.",
+      { exact: true },
+    );
   }
 
   async acessarCadastro(): Promise<void> {
